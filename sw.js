@@ -1,5 +1,5 @@
 /* Service worker: hanya aset statis (cache-dulu + segarkan di latar). API GAS TIDAK PERNAH di-cache. Naikkan VERSI tiap rilis. */
-var VERSI = '1.5.0', V = '?v=' + VERSI;
+var VERSI = '1.5.1', V = '?v=' + VERSI;
 var AWALAN = 'jp:' + self.registration.scope + ':', NAMA = AWALAN + VERSI;      // per alamat: aplikasi lain di domain github.io yang sama tidak terganggu
 var ASET = ['./', 'index.html', 'css/style.css' + V, 'js/config.js', 'js/ikon.js' + V, 'js/core.js' + V, 'js/util.js' + V, 'js/hal-dashboard.js' + V, 'js/hal-absensi.js' + V, 'js/hal-kejadian.js' + V, 'js/hal-rekap.js' + V, 'js/hal-admin.js' + V, 'js/app.js' + V, 'js/pwa.js' + V, 'icon.svg', 'manifest.json', 'ikon/icon-192.png', 'ikon/icon-512.png', 'ikon/apple-touch-icon.png'];
 self.addEventListener('install', function (e) {

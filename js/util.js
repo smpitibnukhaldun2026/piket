@@ -123,6 +123,13 @@
   JP.tabelHtml = function (header, rows) { return '<table><thead><tr>' + header.map(function (x) { return '<th>' + h(x) + '</th>'; }).join('') + '</tr></thead><tbody>' + (rows.length ? rows.map(function (r) { return '<tr>' + r.map(function (v) { return '<td>' + h(v) + '</td>'; }).join('') + '</tr>'; }).join('') : '<tr><td colspan="' + header.length + '">Tidak ada data.</td></tr>') + '</tbody></table>'; };
 
   /* ---------- Berkas: kompres foto, base64, tautan thumbnail Drive ---------- */
+  /* Pilih berkas; kamera=true → langsung membuka kamera belakang (HP). Input ditempel ke halaman agar hasil kamera tidak hilang di sebagian ponsel. */
+  JP.pilihBerkas = function (accept, kamera, cb) {
+    var lama = JP.$('#jpPilih'); if (lama) lama.remove();
+    var f = document.createElement('input'); f.type = 'file'; f.id = 'jpPilih'; f.hidden = true; f.accept = accept; if (kamera) f.setAttribute('capture', 'environment');
+    f.onchange = function () { var x = f.files[0]; f.remove(); if (x) cb(x); };
+    document.body.appendChild(f); f.click();
+  };
   JP.berkas = {
     kompres: function (file, maksDim, maksByte, opt) {
       opt = opt || {};
