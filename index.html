@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jurnal Piket Sekolah</title>
+<meta name="description" content="Sistem monitoring absensi dan kejadian piket harian sekolah.">
+<meta name="theme-color" content="#0b1229">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jurnal Piket">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css?v=1.5.0">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('jp_tema')||'dark'}catch(e){}</script>
+</head>
+<body>
+<div id="bar"></div>
+<div id="boot" style="min-height:100vh;display:grid;place-items:center"><div class="logo" style="width:64px;height:64px;border-radius:18px;animation:masuk .6s infinite alternate">&#9679;</div></div>
+
+<main id="login" hidden>
+  <div id="loginBg" aria-hidden="true"></div>
+  <form class="card lc" id="fLogin" autocomplete="on" novalidate>
+    <div class="logo" id="lgIco"></div>
+    <div class="center"><span class="pill" id="lgSek"></span></div>
+    <h1>Jurnal Piket Sekolah</h1>
+    <p class="s">Sistem Monitoring Absensi &amp; Kejadian Piket Harian</p>
+    <div id="lgErr" class="note bad" hidden role="alert"></div>
+    <div class="field"><label class="lbl" for="lgU">Username</label><div class="iw" id="lgUi"><input class="inp" id="lgU" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Masukkan username"></div></div>
+    <div class="field"><label class="lbl" for="lgP">PIN</label><div class="iw" id="lgPi"><input class="inp" id="lgP" name="password" type="password" inputmode="numeric" autocomplete="current-password" maxlength="6" placeholder="Masukkan 6 digit PIN"><button type="button" class="eye" id="lgEye" aria-label="Tampilkan PIN"></button></div></div>
+    <label style="display:flex;gap:10px;align-items:center;margin:4px 0 18px;min-height:44px"><input type="checkbox" id="lgIngat" style="width:20px;height:20px"> <span class="muted">Ingat saya di perangkat ini</span></label>
+    <button class="btn pri" style="width:100%" id="lgBtn" type="submit">Masuk</button>
+    <button class="btn" id="lgPasang" type="button" data-pasang hidden><span data-ik="download"></span>Pasang Aplikasi</button>
+    <p class="tiny" style="text-align:center;margin-top:18px">Butuh bantuan akses? Hubungi Admin Sekolah.</p>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <aside id="side" aria-label="Menu utama">
+    <div class="brand"><div class="logo" id="sdIco"></div><div style="flex:1;min-width:0"><b>Jurnal Piket</b><small id="sdSek">Sistem Monitoring Sekolah</small></div><button class="icbtn" id="btnSideHide" aria-label="Sembunyikan menu" title="Sembunyikan menu" style="width:38px;height:38px;flex:none"></button></div>
+    <nav id="nav"></nav>
+    <div class="qlink"><small>Tautan Cepat</small><a href="#/pengaturan" id="qlBantu" data-bantu><span data-ik="help"></span>Bantuan &amp; Panduan</a><a href="#" data-pasang hidden><span data-ik="download"></span>Pasang Aplikasi</a></div>
+  </aside>
+  <div id="scrim"></div>
+  <div id="utama">
+    <header id="top">
+      <button class="icbtn" id="btnMenu" aria-label="Sembunyikan menu" aria-expanded="true" aria-controls="side" title="Menu"></button>
+      <h1 id="judul">Dashboard</h1>
+      <div id="sch"><span data-ik="search"></span><input class="inp" id="schIn" type="search" placeholder="Cari siswa, kelas, kejadian…" autocomplete="off" aria-label="Pencarian global"><div id="hasil" hidden></div></div>
+      <button class="icbtn" id="btnBel" aria-label="Notifikasi"></button>
+      <div style="position:relative"><button class="prof" id="btnProf" aria-haspopup="true"><span class="ava" id="ava">?</span><span class="pt"><b id="pNama"></b><small id="pPeran"></small></span></button><div class="pop" id="popProf" hidden></div></div>
+    </header>
+    <main id="isi" tabindex="-1"></main>
+  </div>
+  <div id="fabw"><a class="mini" href="#/kejadian?baru=1" data-ik-l="alert">Catat Kejadian</a><a class="mini" href="#/absensi" data-ik-l="absensi">Input Absensi</a><button class="fab" id="fab" aria-label="Aksi cepat"></button></div>
+  <nav id="bnav" aria-label="Navigasi bawah"></nav>
+</div>
+<div id="mroot"></div><div id="tw" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/ikon.js?v=1.5.0" defer></script>
+<script src="js/core.js?v=1.5.0" defer></script>
+<script src="js/util.js?v=1.5.0" defer></script>
+<script src="js/hal-dashboard.js?v=1.5.0" defer></script>
+<script src="js/hal-absensi.js?v=1.5.0" defer></script>
+<script src="js/hal-kejadian.js?v=1.5.0" defer></script>
+<script src="js/hal-rekap.js?v=1.5.0" defer></script>
+<script src="js/hal-admin.js?v=1.5.0" defer></script>
+<script src="js/app.js?v=1.5.0" defer></script>
+<script src="js/pwa.js?v=1.5.0" defer></script>
+</body>
+</html>
