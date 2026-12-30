@@ -25,7 +25,7 @@
   }
   /* Logo & nama sekolah: ditampilkan di menu samping dan halaman masuk; disimpan agar tidak berkedip saat dibuka ulang */
   App.terapkanBrand = function (b) {
-    if (!b) return; var url = b.logo ? JP.aset(b.logo, 256) : '';
+    if (!b) return; if (b.sso !== undefined) { App.alamatSso = b.sso; $('#lgSso').hidden = !b.sso; } var url = b.logo ? JP.aset(b.logo, 256) : '';
     ['#sdIco', '#lgIco'].forEach(function (sel) {
       var el = $(sel); if (!el || (el.dataset.logo || '') === (b.logo || '') && (b.logo || el.dataset.siap)) return;
       el.dataset.logo = b.logo || ''; el.dataset.siap = '1';
@@ -68,6 +68,7 @@
     JP.Data.prefetch(daftar);
   }
   function bootAwal() {
+    var kode = kodeSso(); if (kode !== null) return masukSso(kode);
     App.sedangBoot = true; var ada = S.pulihkan();
     if (!ada) { App.sedangBoot = false; return App.tampilLogin(); }
     var tersimpan = S.bootTersimpan();
@@ -77,7 +78,26 @@
   function API_boot() { S.muatBoot().then(function (b) { App.sedangBoot = false; mulaiApp(); }, function (er) { App.sedangBoot = false; if (er.code === 'AUTH_REQUIRED' || er.code === 'FORBIDDEN') return; if (er.code !== 'JARINGAN') S.hapus(); App.tampilLogin(er.message); }); }
 
   /* ---------- Login ---------- */
+  /* Login SSO: state acak, sekali pakai, berlaku 15 menit */
+  function mulaiSso() {
+    var s = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    try { localStorage.setItem('jp_sso', JSON.stringify({ s: s, t: Date.now() })); } catch (e) { return App.tampilLogin('Browser ini memblokir penyimpanan, jadi SSO tidak bisa dipakai.'); }
+    location.href = App.alamatSso + s;
+  }
+  function kodeSso() {
+    var q = new URLSearchParams(location.search), kode = q.get('sso_kode'), w = null; if (!kode) return null;
+    try { w = JSON.parse(localStorage.getItem('jp_sso')); localStorage.removeItem('jp_sso'); } catch (e) { }
+    history.replaceState(null, '', location.pathname);
+    return w && w.s === q.get('sso_state') && Date.now() - w.t < 900000 ? kode : '';
+  }
+  function masukSso(kode) {
+    var gagal = function (er) { App.sedangBoot = false; S.hapus(); App.tampilLogin(er.message); JP.Q('pub.brand', {}).then(function (b) { App.terapkanBrand(b); }, function () { }); };
+    if (!kode) return gagal(new Error('Sesi SSO tidak cocok atau kedaluwarsa. Ketuk Login dengan SSO lagi.'));
+    S.hapus(); App.sedangBoot = true;
+    JP.API.panggil('auth.sso', { kode: kode }).then(function (r) { S.simpan(r.token, r.me, false); API_boot(); }, gagal);
+  }
   function pasangLogin() {
+    $('#lgSso').onclick = mulaiSso;
     $('#lgIco').innerHTML = ik('school', 'lg'); $('#sdIco').innerHTML = ik('school', 'lg');
     try { App.terapkanBrand(JSON.parse(localStorage.getItem('jp_brand') || 'null')); } catch (e) { }
     if (!S.punya()) JP.Q('pub.brand', {}).then(function (b) { App.terapkanBrand(b); }, function () { });
