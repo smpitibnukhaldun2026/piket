@@ -33,7 +33,7 @@
   /* ---------- Klien API ---------- */
   var BACA = {};
   JP.aksiBaca = function (d) { d.split(/\s+/).forEach(function (a) { if (a) BACA[a] = 1; }); };
-  JP.aksiBaca('kelas.disiplin kal.bulan pub.brand auth.boot dash.data ref.siswa absensi.hari kejadian.list rekap.data master.data user.list jadwal.list set.get log.list sys.bersihkan');
+  JP.aksiBaca('kelas.disiplin kal.bulan pub.brand auth.boot dash.data ref.siswa absensi.hari kejadian.list rekap.data master.data master.status user.list jadwal.list set.get log.list sys.bersihkan');
   function ApiError(code, message, fields) { this.code = code || 'SERVER'; this.message = message || 'Terjadi kesalahan.'; this.fields = fields || null; }
   ApiError.prototype = Object.create(Error.prototype); JP.ApiError = ApiError;
   var API = JP.API = {
